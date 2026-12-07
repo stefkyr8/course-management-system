@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Διαχείριση Χρηστών</title>
+    <style>
+     
+    </style>
+</head>
+<body>
+
+    <h2>Προσθήκη/Επεξεργασία Χρηστών</h2>
+
+    <form id="user-form">
+        <input type="email" id="user-email" placeholder="Email" required>
+        <input type="password" id="user-password" placeholder="Κωδικός" required>
+        <select id="user-role">
+            <option value="Student">Φοιτητής</option>
+            <option value="Tutor">Καθηγητής</option>
+        </select>
+        <button type="submit">Αποθήκευση Χρήστη</button>
+    </form>
+
+    <div id="existing-users">
+        <h3>Υπάρχοντες Χρήστες</h3>
+        <ul id="users-list">
+           
+        </ul>
+    </div>
+
+    <script>
+      
+        if (localStorage.getItem('role') !== 'Tutor') {
+            window.location.href = 'index.html'; 
+        }
+
+    
+        document.getElementById('user-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('user-email').value;
+            const password = document.getElementById('user-password').value;
+            const role = document.getElementById('user-role').value;
+
+            const user = { email, password, role };
+
+          
+            let users = JSON.parse(localStorage.getItem('users')) || [];
+            users.push(user);
+            localStorage.setItem('users', JSON.stringify(users));
+
+           
+            loadUsers();
+        });
+
+       
+        function loadUsers() {
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const usersList = document.getElementById('users-list');
+            usersList.innerHTML = '';
+
+            users.forEach((user, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    ${user.email} (${user.role})<br>
+                    <button onclick="deleteUser(${index})">Διαγραφή</button>
+                `;
+                usersList.appendChild(li);
+            });
+        }
+
+     
+        function deleteUser(index) {
+            let users = JSON.parse(localStorage.getItem('users')) || [];
+            users.splice(index, 1);
+            localStorage.setItem('users', JSON.stringify(users));
+
+            loadUsers();
+        }
+
+        
+        loadUsers();
+    </script>
+
+</body>
+</html>

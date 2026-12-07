@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Διαχείριση Εγγράφων</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Ανώτερο Τμήμα (Header της Σελίδας) -->
+    <div class="header">
+        <h1>Διαχείριση Εγγράφων</h1>
+    </div>
+
+    <!-- Κάτω Τμήμα (Left & Right Sections) -->
+    <div class="main-content">
+        <!-- Αριστερό Τμήμα (Κουμπιά) -->
+        <div class="left-side">
+            <div class="button-section">
+                <a href="index.html">Αρχική Σελίδα</a>
+                <a href="announcement.html">Ανακοινώσεις</a>
+                <a href="communication.html">Επικοινωνία</a>
+                <a href="documents.html">Έγγραφα Μαθήματος</a>
+                <a href="homework.html">Εργασίες</a>
+            </div>
+        </div>
+
+        <!-- Δεξιό Τμήμα (Προσθήκη Εγγράφων) -->
+        <div class="right-side">
+            <div class="content">
+                <h2>Προσθήκη/Επεξεργασία Εγγράφων</h2>
+
+                <form id="document-form">
+                    <input type="text" id="document-title" placeholder="Τίτλος Εγγράφου" required>
+                    <textarea id="document-description" placeholder="Περιγραφή" required></textarea>
+                    <input type="file" id="document-file" required>
+                    <button type="submit">Αποθήκευση Εγγράφου</button>
+                </form>
+
+                <div id="existing-documents">
+                    <h3>Υπάρχοντα Έγγραφα</h3>
+                    <ul id="documents-list"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        if (localStorage.getItem('role') !== 'Tutor') {
+            window.location.href = 'index.html'; 
+        }
+
+        document.getElementById('document-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const title = document.getElementById('document-title').value;
+            const description = document.getElementById('document-description').value;
+            const fileInput = document.getElementById('document-file');
+            const file = fileInput.files[0];
+
+            if (!file) {
+                alert("Παρακαλώ επιλέξτε ένα αρχείο.");
+                return;
+            }
+
+            const filePath = URL.createObjectURL(file);
+
+            const document = {
+                title,
+                description,
+                fileName: file.name,
+                filePath,
+                dateAdded: new Date().toLocaleString()
+            };
+
+            let documents = JSON.parse(localStorage.getItem('documents')) || [];
+            documents.push(document);
+            localStorage.setItem('documents', JSON.stringify(documents));
+
+            fileInput.value = "";
+            loadDocuments();
+        });
+
+        function loadDocuments() {
+            const documents = JSON.parse(localStorage.getItem('documents')) || [];
+            const documentsList = document.getElementById('documents-list');
+            documentsList.innerHTML = '';
+
+            documents.forEach((document, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <strong>${document.title}</strong><br>
+                    Περιγραφή: ${document.description}<br>
+                    <a href="${document.filePath}" download style="color: blue; text-decoration: underline;">Λήψη Αρχείου</a><br>
+                    <small>Ημερομηνία Προσθήκης: ${document.dateAdded}</small><br>
+                    <button onclick="deleteDocument(${index})">Διαγραφή</button>
+                `;
+                documentsList.appendChild(li);
+            });
+        }
+
+        function deleteDocument(index) {
+            let documents = JSON.parse(localStorage.getItem('documents')) || [];
+            documents.splice(index, 1);
+            localStorage.setItem('documents', JSON.stringify(documents));
+            loadDocuments();
+        }
+
+        document.addEventListener("DOMContentLoaded", loadDocuments);
+    </script>
+
+</body>
+</html>

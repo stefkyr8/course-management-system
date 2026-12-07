@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Σύνδεση</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+        }
+
+        .login-container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Σύνδεση</h2>
+        <form id="login-form">
+            <input type="email" id="username" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Κωδικός" required>
+            <button type="submit">Σύνδεση</button>
+        </form>
+        <div id="error-message" class="error-message"></div>
+    </div>
+
+    <script>
+        
+        const users = [
+            { username: 'stefkyr@gmail.com', password: 'stefpaok', role: 'Tutor' },
+            { username: 'giannisp@gmail.com', password: 'giannispaok', role: 'Student' },
+            { username: 'kostaspap@gmail.com', password: 'kostasaek', role: 'Student' }
+        ];
+
+        document.getElementById('login-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+           
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+           
+            const user = users.find(user => user.username === username && user.password === password);
+
+            
+            if (user) {
+               
+                localStorage.setItem('loggedIn', 'true');
+                localStorage.setItem('role', user.role); 
+                
+                window.location.href = 'index.html';  
+            } else {
+               
+                document.getElementById('error-message').textContent = 'Λάθος όνομα χρήστη ή κωδικός';
+            }
+        });
+    </script>
+</body>
+</html>

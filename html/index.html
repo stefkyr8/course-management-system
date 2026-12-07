@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Αρχική Σελίδα</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        // Redirect to login page if the user is not logged in
+        if (!localStorage.getItem('loggedIn')) {
+            window.location.href = 'login.html';
+        }
+
+        const userRole = localStorage.getItem('role');
+
+        // On page load, check user role and display relevant content
+        window.onload = function () {
+            if (userRole === 'Tutor') {
+                document.getElementById('admin-functions').style.display = 'block';  // Show admin options for Tutor
+            } else {
+                document.getElementById('admin-functions').style.display = 'none';   // Hide admin options for Student
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="header">
+        <h1>Αρχική Σελίδα</h1>
+        <!-- Logout Button -->
+        <button id="logout-button">Logout</button>
+    </div>
+
+    <div class="main-content">
+        <!-- Left Sidebar Section (Navigation) -->
+        <div class="left-side">
+            <div class="button-section">
+                <a href="index.html">Αρχική Σελίδα</a>
+                <a href="announcement.html">Ανακοινώσεις</a>
+                <a href="communication.html">Επικοινωνία</a>
+                <a href="documents.html">Έγραφα Μαθήματος</a>
+                <a href="homework.html">Εργασίες</a>
+
+                <!-- Admin functions, visible only to Tutors -->
+                <div id="admin-functions" style="display: none;">
+                    <a href="add_annoucment.html">Προσθήκη Ανακοίνωσης</a>
+                    <a href="add_user.html">Προσθήκη Χρήστη</a>
+                    <a href="add_homework.html">Προσθήκη Εργασίας</a>
+                    <a href="add_documents.html">Προσθήκη Εγγράφου</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Section -->
+        <div class="right-side">
+            <div class="content">
+                <p>
+                Καλώς ήρθατε στην ιστοσελίδα του μαθήματος! Αυτή η ιστοσελίδα έχει δημιουργηθεί για την υποστήριξη των
+                φοιτητών στη διαδικασία εκμάθησης HTML και την παροχή βασικών πληροφοριών για το μάθημα. 
+                Στόχος μας είναι να παρέχουμε έναν εύκολο και προσβάσιμο χώρο, όπου οι φοιτητές θα μπορούν να βρουν όλα 
+                τα απαραίτητα έγγραφα, ανακοινώσεις και πληροφορίες σχετικά με τις εργασίες και τις εξετάσεις του μαθήματος
+                </p>
+                
+                <img src="https://assets.onecompiler.app/434yh6kb3/4353tuq85/pngimg.com%20-%20book_PNG51090.png" alt="Εικόνα Μαθήματος" style="width:200px; height:auto; margin-top:20px;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top">Back to Top</button>
+
+    <!-- Logout Script -->
+    <script>
+        document.getElementById('logout-button').addEventListener('click', function () {
+            localStorage.removeItem('loggedIn'); // Clear login status
+            localStorage.removeItem('role');    // Clear role if stored
+            window.location.href = 'login.html'; // Redirect to login page
+        });
+    </script>
+</body>
+</html>

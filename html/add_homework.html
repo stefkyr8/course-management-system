@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Διαχείριση Εργασιών</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Ανώτερο Τμήμα (Header της Σελίδας) -->
+    <div class="header">
+        <h1>Διαχείριση Εργασιών</h1>
+    </div>
+
+    <!-- Κάτω Τμήμα (Left & Right Sections) -->
+    <div class="main-content">
+        <!-- Αριστερό Τμήμα (Κουμπιά) -->
+        <div class="left-side">
+            <div class="button-section">
+                <a href="index.html">Αρχική Σελίδα</a>
+                <a href="announcement.html">Ανακοινώσεις</a>
+                <a href="communication.html">Επικοινωνία</a>
+                <a href="documents.html">Έγγραφα Μαθήματος</a>
+                <a href="homework.html">Εργασίες</a>
+            </div>
+        </div>
+
+        <!-- Δεξιό Τμήμα (Προσθήκη Εργασιών) -->
+        <div class="right-side">
+            <div class="content">
+                <h2>Προσθήκη/Επεξεργασία Εργασιών</h2>
+
+                <form id="homework-form">
+                    <input type="text" id="homework-title" placeholder="Τίτλος Εργασίας" required>
+                    <textarea id="homework-objectives" placeholder="Στόχοι (Διαχωρίστε με νέο γραμμή)" required></textarea>
+                    <input type="text" id="homework-description" placeholder="Εκφώνηση" required>
+                    <input type="date" id="homework-due-date" required>
+                    <button type="submit">Αποθήκευση Εργασίας</button>
+                </form>
+
+                <div id="existing-homeworks">
+                    <h3>Υπάρχουσες Εργασίες</h3>
+                    <ul id="homeworks-list"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        if (localStorage.getItem('role') !== 'Tutor') {
+            window.location.href = 'index.html'; 
+        }
+
+        document.getElementById('homework-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const title = document.getElementById('homework-title').value;
+            const objectives = document.getElementById('homework-objectives').value;
+            const description = document.getElementById('homework-description').value;
+            const dueDate = document.getElementById('homework-due-date').value;
+
+            const homework = {
+                title,
+                objectives,
+                description,
+                dueDate,
+                dateAdded: new Date().toLocaleString()
+            };
+
+            let homeworks = JSON.parse(localStorage.getItem('homeworks')) || [];
+            homeworks.push(homework);
+            localStorage.setItem('homeworks', JSON.stringify(homeworks));
+
+            document.getElementById('homework-form').reset();
+            loadHomeworks();
+        });
+
+        function loadHomeworks() {
+            const homeworks = JSON.parse(localStorage.getItem('homeworks')) || [];
+            const homeworksList = document.getElementById('homeworks-list');
+            homeworksList.innerHTML = '';
+
+            homeworks.forEach((homework, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <strong>${homework.title}</strong><br>
+                    Στόχοι: ${homework.objectives.replace(/\n/g, ', ')}<br>
+                    Εκφώνηση: ${homework.description}<br>
+                    Ημερομηνία Παράδοσης: ${homework.dueDate}<br>
+                    <small>Ημερομηνία Προσθήκης: ${homework.dateAdded}</small><br>
+                    <button onclick="deleteHomework(${index})">Διαγραφή</button>
+                `;
+                homeworksList.appendChild(li);
+            });
+        }
+
+        function deleteHomework(index) {
+            let homeworks = JSON.parse(localStorage.getItem('homeworks')) || [];
+            homeworks.splice(index, 1);
+            localStorage.setItem('homeworks', JSON.stringify(homeworks));
+            loadHomeworks();
+        }
+
+        document.addEventListener("DOMContentLoaded", loadHomeworks);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Επικοινωνία</title>
+    <link rel="stylesheet" href="styles.css">
+</head
+<body>
+
+    <div class="header">
+        <h1>Επικοινωνία</h1>
+    </div>
+
+    
+    <div class="main-content">
+      
+        <div class="left-side">
+            <div class="button-section">
+                <a href="index.html">Αρχική Σελίδα</a>
+                <a href="announcement.html">Ανακοινώσεις</a>
+                <a href="communication.html">Επικοινωνία</a>
+                <a href="documents.html">Έγραφα Μαθήματος</a>
+                <a href="homework.html">Εργασίες</a>
+            </div>
+        </div>
+
+        
+         <div class="right-side">
+            <div class="content">
+                <h2>Αποστολή e-mail μέσω web φόρμας</h2>
+                <form action="#" method="post">
+                    <label for="sender"><strong>Αποστολέας:</strong></label><br>
+                    <input type="email" id="sender" name="sender" placeholder="π.χ. example@mail.com" required><br><br>
+
+                    <label for="subject"><strong>Θέμα:</strong></label><br>
+                    <input type="text" id="subject" name="subject" placeholder="Θέμα" required><br><br>
+
+                    <label for="message"><strong>Κείμενο:</strong></label><br>
+                    <textarea id="message" name="message" rows="6" placeholder="Γράψτε το μήνυμά σας εδώ..." required></textarea><br><br>
+
+                    <button type="submit">Αποστολή</button>
+                </form>
+
+                <h2>Αποστολή e-mail με χρήση e-mail διεύθυνσης</h2>
+                <p>Εναλλακτικά μπορείτε να αποστείλετε e-mail στην παρακάτω διεύθυνση ηλεκτρονικού ταχυδρομείου:</p>
+                <p>
+                    <a href="mailto:tutor@csd.auth.test.gr">tutor@csd.auth.test.gr</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    <button id="back-to-top"> Back to Top </button>
+
+</body>
+</html>

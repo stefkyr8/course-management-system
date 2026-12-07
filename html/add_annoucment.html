@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Διαχείριση Ανακοινώσεων</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="header">
+        <h1>Διαχείριση Ανακοινώσεων</h1>
+    </div>
+
+    <div class="main-content">
+        <div class="left-side">
+            <div class="button-section">
+                <a href="index.html">Αρχική Σελίδα</a>
+                <a href="announcement.html">Ανακοινώσεις</a>
+                <a href="communication.html">Επικοινωνία</a>
+                <a href="documents.html">Έγγραφα Μαθήματος</a>
+                <a href="homework.html">Εργασίες</a>
+            </div>
+        </div>
+
+        <div class="right-side">
+            <div class="content">
+                <h2>Προσθήκη/Επεξεργασία Ανακοίνωσης</h2>
+
+                <form id="announcement-form">
+                    <input type="text" id="announcement-subject" placeholder="Θέμα" required>
+                    <textarea id="announcement-content" placeholder="Κυρίως κείμενο" required></textarea>
+                    <button type="submit">Αποθήκευση Ανακοίνωσης</button>
+                </form>
+
+                <div id="existing-announcements">
+                    <h3>Υπάρχουσες Ανακοινώσεις</h3>
+                    <ul id="announcements-list"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        if (localStorage.getItem('role') !== 'Tutor') {
+            window.location.href = 'index.html'; 
+        }
+
+        document.getElementById('announcement-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const subject = document.getElementById('announcement-subject').value.trim();
+            const content = document.getElementById('announcement-content').value.trim();
+
+            if (!subject || !content) {
+                alert("Συμπληρώστε όλα τα πεδία!");
+                return;
+            }
+
+            const announcements = JSON.parse(localStorage.getItem('announcements')) || [];
+
+            // Avoid duplicate entries
+            const exists = announcements.some(a => a.subject === subject && a.content === content);
+            if (exists) {
+                alert("Αυτή η ανακοίνωση υπάρχει ήδη!");
+                return;
+            }
+
+            const announcement = {
+                subject,
+                content,
+                date: new Date().toLocaleString()
+            };
+
+            announcements.push(announcement);
+            localStorage.setItem('announcements', JSON.stringify(announcements));
+
+            // Reset form
+            document.getElementById('announcement-form').reset();
+            loadAnnouncements();
+        });
+
+        function loadAnnouncements() {
+            const announcements = JSON.parse(localStorage.getItem('announcements')) || [];
+            const announcementsList = document.getElementById('announcements-list');
+            announcementsList.innerHTML = '';
+
+            announcements.forEach((announcement, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <strong>${announcement.subject}</strong><br>
+                    ${announcement.content}<br>
+                    <small>Ημερομηνία: ${announcement.date}</small><br>
+                    <button onclick="deleteAnnouncement(${index})">Διαγραφή</button>
+                    <hr>
+                `;
+                announcementsList.appendChild(li);
+            });
+        }
+
+        function deleteAnnouncement(index) {
+            let announcements = JSON.parse(localStorage.getItem('announcements')) || [];
+            announcements.splice(index, 1);
+            localStorage.setItem('announcements', JSON.stringify(announcements));
+            loadAnnouncements();
+        }
+
+        document.addEventListener("DOMContentLoaded", loadAnnouncements);
+    </script>
+
+</body>
+</html>

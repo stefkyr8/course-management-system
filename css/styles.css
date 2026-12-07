@@ -1,0 +1,26 @@
+/* Style the button container */
+.button-section {
+    display: flex; 
+    flex-direction: row; /* Arrange buttons horizontally */
+    justify-content: space-evenly; /* Distribute buttons evenly across the width */
+    gap: 10px; /* Optional: Adds space between buttons */
+    flex-wrap: wrap; /* Allows wrapping if space is limited */
+}
+
+/* Style each button */
+.button-section a {
+    width: 150px; /* Set width for the buttons */
+    padding: 10px;
+    background-color: #c0c0c0;
+    color: #333;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 1em;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); 
+}
+
+/* Hover effect for buttons */
+.button-section a:hover {
+    background-color: #b0b0b0;
+}

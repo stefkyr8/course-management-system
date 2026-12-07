@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Εργασίες</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Ανώτερο Τμήμα (Header της Σελίδας) -->
+    <div class="header">
+        <h1>Εργασίες</h1>
+    </div>
+
+    <!-- Κάτω Τμήμα (Left & Right Sections) -->
+    <div class="main-content">
+        <!-- Αριστερό Τμήμα (Κουμπιά) -->
+        <div class="left-side">
+            <div class="button-section">
+                <a href="index.html">Αρχική Σελίδα</a>
+                <a href="announcement.html">Ανακοινώσεις</a>
+                <a href="communication.html">Επικοινωνία</a>
+                <a href="documents.html">Έγγραφα Μαθήματος</a>
+                <a href="homework.html">Εργασίες</a>
+            </div>
+        </div>
+
+        <div class="right-side">
+            <div class="content" id="homework-list">
+                <!-- Homework will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <button id="back-to-top">Back to Top</button>
+
+    <script>
+        function loadHomeworks() {
+            const homeworks = JSON.parse(localStorage.getItem('homeworks')) || [];
+            const contentDiv = document.getElementById('homework-list');
+
+            contentDiv.innerHTML = "<h1>Εργασίες</h1>"; // Reset content
+
+            if (homeworks.length === 0) {
+                contentDiv.innerHTML += "<p>Δεν υπάρχουν διαθέσιμες εργασίες.</p>";
+                return;
+            }
+
+            homeworks.forEach((homework) => {
+                const homeworkHTML = `
+                    <div class="homework-item">
+                        <h2>${homework.title}</h2>
+                        <p><strong>Στόχοι:</strong></p>
+                        <ul>
+                            ${homework.objectives.split('\n').map(obj => `<li>${obj}</li>`).join('')}
+                        </ul>
+                        <p><strong>Εκφώνηση:</strong> ${homework.description}</p>
+                        <p><strong>Ημερομηνία Παράδοσης:</strong> ${homework.dueDate}</p>
+                    </div>
+                    <hr>
+                `;
+                contentDiv.innerHTML += homeworkHTML;
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", loadHomeworks);
+    </script>
+
+</body>
+</html>

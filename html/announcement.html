@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ανακοινώσεις</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="header">
+        <h1>Ανακοινώσεις</h1>
+    </div>
+
+    <div class="main-content">
+        <div class="left-side">
+            <div class="button-section">
+                <a href="index.html">Αρχική Σελίδα</a>
+                <a href="announcement.html">Ανακοινώσεις</a>
+                <a href="communication.html">Επικοινωνία</a>
+                <a href="documents.html">Έγγραφα Μαθήματος</a>
+                <a href="homework.html">Εργασίες</a>
+            </div>
+        </div>
+
+        <div class="right-side">
+            <div class="content">
+                <h2>Ανακοινώσεις</h2>
+                <ul id="announcements-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <button id="back-to-top">Back to Top</button>
+
+    <script>
+        function loadAnnouncements() {
+            const announcements = JSON.parse(localStorage.getItem('announcements')) || [];
+            const announcementsList = document.getElementById('announcements-list');
+            announcementsList.innerHTML = '';
+
+            if (announcements.length === 0) {
+                announcementsList.innerHTML = '<p>Δεν υπάρχουν ανακοινώσεις.</p>';
+                return;
+            }
+
+            announcements.forEach((announcement) => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <h3>${announcement.subject}</h3>
+                    <p><strong>Ημερομηνία:</strong> ${announcement.date}</p>
+                    <p>${announcement.content}</p>
+                    <hr>
+                `;
+                announcementsList.appendChild(li);
+            });
+        }
+
+        document.getElementById('back-to-top').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        document.addEventListener("DOMContentLoaded", loadAnnouncements);
+    </script>
+
+</body>
+</html>

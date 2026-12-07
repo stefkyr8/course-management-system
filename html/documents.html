@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Έγγραφα Μαθήματος</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Ανώτερο Τμήμα (Header της Σελίδας) -->
+    <div class="header">
+        <h1>Έγγραφα Μαθήματος</h1>
+    </div>
+
+    <!-- Κάτω Τμήμα (Left & Right Sections) -->
+    <div class="main-content">
+        <!-- Αριστερό Τμήμα (Κουμπιά) -->
+        <div class="left-side">
+            <div class="button-section">
+                <a href="index.html">Αρχική Σελίδα</a>
+                <a href="announcement.html">Ανακοινώσεις</a>
+                <a href="communication.html">Επικοινωνία</a>
+                <a href="documents.html">Έγγραφα Μαθήματος</a>
+                <a href="homework.html">Εργασίες</a>
+            </div>
+        </div>
+
+        <!-- Δεξιό Τμήμα (Λίστα Εγγράφων) -->
+        <div class="right-side">
+            <div class="content">
+                <h2>Έγγραφα Μαθήματος</h2>
+                <ul id="documents-list">
+                    <!-- Τα έγγραφα θα φορτώνονται εδώ δυναμικά -->
+                </ul>
+            </div>
+        </div>
+    </div>    
+
+    <script>
+        function loadDocuments() {
+            const documents = JSON.parse(localStorage.getItem('documents')) || [];
+            const documentsList = document.getElementById('documents-list');
+            documentsList.innerHTML = '';
+
+            documents.forEach((document, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <strong>${document.title}</strong><br>
+                    Περιγραφή: ${document.description}<br>
+                    <a href="${document.filePath}" download style="color: blue; text-decoration: underline;">Λήψη Αρχείου</a><br>
+                    <small>Ημερομηνία Προσθήκης: ${document.dateAdded}</small><br>
+                `;
+                documentsList.appendChild(li);
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", loadDocuments);
+    </script>
+
+</body>
+</html>
